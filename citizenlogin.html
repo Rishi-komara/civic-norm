@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Civic Report | Citizen Login</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(to right, #fdfbfb, #ebedee);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    header {
+      text-align: center;
+      padding: 20px;
+      background: #fff;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+    header h1 {
+      margin: 0;
+      font-size: 28px;
+      color: #2b3a67;
+    }
+    main {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 30px;
+    }
+    .card {
+      background: #fff;
+      padding: 25px;
+      border-radius: 12px;
+      width: 100%;
+      max-width: 400px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    h2 { margin-bottom: 20px; color: #2b3a67; }
+    input {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 15px;
+      outline: none;
+    }
+    input:focus { border-color: #4facfe; }
+    .btn {
+      width: 100%;
+      padding: 12px;
+      margin-top: 12px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .btn.primary {
+      background: linear-gradient(to right, #4facfe, #00f2fe);
+      color: white;
+      border: none;
+    }
+    .btn.primary:hover { transform: scale(1.05); }
+    .btn.secondary {
+      background: #f0f0f0;
+      border: none;
+      color: #333;
+    }
+    .btn.secondary:hover { background: #e4e4e4; }
+    .status-message { margin-top: 15px; font-size: 14px; color: #444; min-height: 20px; }
+    footer {
+      text-align: center;
+      padding: 12px;
+      font-size: 14px;
+      color: #666;
+      background: #fafafa;
+      border-top: 1px solid #eee;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <h1>🌍 Civic Report - Citizen Login</h1>
+  </header>
+
+  <!-- Main -->
+  <main>
+    <!-- Step 1: Aadhaar + OTP -->
+    <div class="card" id="aadhaarStep">
+      <h2>🔑 Aadhaar Verification</h2>
+      <input type="text" id="aadhaar" placeholder="Enter Aadhaar Number" maxlength="12">
+      <button class="btn primary" onclick="sendOTP()">Send OTP</button>
+
+      <div id="otpSection" style="display:none;">
+        <input type="text" id="otp" placeholder="Enter OTP" maxlength="6">
+        <button class="btn primary" onclick="verifyOTP()">Verify Aadhaar</button>
+      </div>
+      <!-- ** CHANGE 1: ID ni marchanu ** -->
+      <p id="aadhaarStatus" class="status-message"></p>
+    </div>
+
+    <!-- Step 2: Citizen Login (hidden by default) -->
+    <div class="card" id="loginStep" style="display:none;">
+      <h2>👤 Citizen Login</h2>
+      <input type="email" id="email" placeholder="Email address">
+      <input type="password" id="password" placeholder="Password">
+      <button class="btn primary" onclick="signup()">Create Account</button>
+      <button class="btn secondary" onclick="login()">Login</button>
+      <!-- ** CHANGE 2: Kottha status paragraph add chesanu ** -->
+      <p id="loginStatus" class="status-message"></p>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    🚀 Developed for SIH 2025 | Aadhaar-Secure Citizen Login
+  </footer>
+
+    <!-- 1. FIREBASE LIBRARIES -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+    
+    <!-- 2. MEE FIREBASE CONFIG & PAGE LOGIC -->
+    <script>
+      // Mee nijamaina firebaseConfig ni ikkada paste cheyandi
+      const firebaseConfig = {
+        apiKey: "AIzaSyDt1tqUBGbDkVpCesMuESq8qnNJn8LgM-Y",
+        authDomain: "civic-issues-aa629.firebaseapp.com",
+        projectId: "civic-issues-aa629",
+        storageBucket: "civic-issues-aa629.appspot.com",
+        messagingSenderId: "191849749598",
+        appId: "1:191849749598:web:c1b4a228ed5c06fcd9e8cf"
+      };
+      
+      if (!firebase.apps.length) {
+          firebase.initializeApp(firebaseConfig);
+      }
+      
+      const auth = firebase.auth();
+  
+      let generatedOTP = null;
+      function sendOTP() {
+          const aadhaar = document.getElementById("aadhaar").value.trim();
+          const statusEl = document.getElementById("aadhaarStatus");
+          if (!/^[0-9]{12}$/.test(aadhaar)) {
+              statusEl.innerText = "❌ Dayachesi saraina 12-ankela Aadhaar number ivvandi.";
+              return;
+          }
+          generatedOTP = Math.floor(100000 + Math.random() * 900000);
+          statusEl.innerText = `📩 OTP pampabadindi (Demo OTP: ${generatedOTP})`;
+          document.getElementById("otpSection").style.display = "block";
+      }
+  
+      function verifyOTP() {
+          const enteredOTP = document.getElementById("otp").value.trim();
+          const statusEl = document.getElementById("aadhaarStatus");
+          if (enteredOTP === generatedOTP.toString()) {
+              statusEl.innerText = "✅ Aadhaar Verify Ayyindi!";
+              setTimeout(() => {
+                  document.getElementById("aadhaarStep").style.display = "none";
+                  document.getElementById("loginStep").style.display = "block";
+              }, 1000);
+          } else {
+              statusEl.innerText = "❌ Saraina OTP kaadu. Malli prayatninchandi.";
+          }
+      }
+  
+      // ** CHANGE 3: Kottha loginStatus ni target cheddam **
+      async function signup() {
+          const email = document.getElementById('email').value;
+          const password = document.getElementById('password').value;
+          const statusEl = document.getElementById('loginStatus'); // <- MARPU IKKADA
+  
+          if (!email || !password) {
+              statusEl.innerText = "Dayachesi email mariyu password rendu enter cheyandi.";
+              return;
+          }
+  
+          try {
+              const userCredential = await auth.createUserWithEmailAndPassword(email, password);
+              statusEl.innerText = `✅ Account Vijayamvantanga Create Ayyindi!`;
+              
+              setTimeout(() => {
+                  window.location.href = "citizen-dashboard.html";
+              }, 1500);
+  
+          } catch (error) {
+              statusEl.innerText = `❌ Error: ${error.message}`;
+          }
+      }
+  
+      // ** CHANGE 4: Kottha loginStatus ni target cheddam **
+      async function login() {
+          const email = document.getElementById('email').value;
+          const password = document.getElementById('password').value;
+          const statusEl = document.getElementById('loginStatus'); // <- MARPU IKKADA
+  
+          if (!email || !password) {
+              statusEl.innerText = "Dayachesi email mariyu password rendu enter cheyandi.";
+              return;
+          }
+  
+          try {
+              const userCredential = await auth.signInWithEmailAndPassword(email, password);
+              statusEl.innerText = `✅ Login Vijayamvantam! Redirect avutunnaru...`;
+              
+              window.location.href = "citizen-dashboard.html";
+  
+          } catch (error) {
+              statusEl.innerText = `❌ Error: ${error.message}`;
+          }
+      }
+    </script>
+
+</body>
+</html>
+

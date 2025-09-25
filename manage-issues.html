@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Civic Admin | Manage Issues</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- CSS ni manam tarwata separate file ga marchachu, ippatiki ikkade unchandi -->
+  <link rel="stylesheet" href="manage-issues.css"> 
+</head>
+<body>
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <h2>🏛️ Civic Admin</h2>
+    <nav>
+      <a href="admin-dashboard.html">📊 Dashboard</a>
+      <a href="manage-issues.html" class="active">📝 Manage Issues</a>
+      <a href="staff.html">👷 Staff</a>
+      <a href="reports.html">📑 Reports</a>
+      <a href="notifications.html">🔔 Notifications</a>
+      <a href="index.html">🚪 Logout</a>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <header>
+      <h1>📝 Manage Issues</h1>
+      <div class="profile">
+        <img src="https://i.pravatar.cc/40" alt="Admin Avatar">
+        <span>Municipal Head</span>
+      </div>
+    </header>
+
+    <!-- Filters -->
+    <section class="filters">
+      <input type="text" id="searchInput" placeholder="🔍 Search by location or reporter">
+      <select id="categoryFilter">
+        <option value="All">All Categories</option>
+        <option value="Road">Road</option>
+        <option value="Water">Water</option>
+        <option value="Sanitation">Sanitation</option>
+        <option value="Electricity">Electricity</option>
+        <option value="Safety">Safety</option>
+      </select>
+      <select id="statusFilter">
+        <option value="All">All Status</option>
+        <option value="Pending">Pending</option>
+        <option value="In Progress">In Progress</option>
+        <option value="Resolved">Resolved</option>
+      </select>
+      <button class="btn" id="applyFilter">Apply</button>
+      <button class="btn btn-clear" id="clearFilter">Clear</button>
+    </section>
+
+    <!-- Issues Table -->
+    <section class="table-section">
+      <table id="issuesTable">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Category</th>
+            <th>Location</th>
+            <th>Status</th>
+            <th>Reported By</th>
+            <th>Assigned To</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="issuesTableBody"></tbody> <!-- ID ni marchanu for clarity -->
+      </table>
+    </section>
+  </main>
+  <!-- ======================= START: EE KOTTHA MODAL NI ADD CHEYANDI ======================= -->
+  <!-- Assign Staff Modal -->
+  <div class="overlay" id="assignOverlay"></div>
+  <aside class="drawer" id="assignDrawer">
+    <div class="drawer-header">
+      <h3>🧑‍🔧 Assign Staff to Issue</h3>
+      <button class="close-btn" id="closeAssignDrawer">×</button>
+    </div>
+    <div class="drawer-content">
+      <p>Select a staff member to assign to issue <b id="assignIssueId"></b>:</p>
+      <select id="staffDropdown" class="filters-select" style="width: 100%; padding: 10px; margin-bottom: 15px;">
+        <option value="">Loading staff...</option>
+      </select>
+      <button class="btn" id="confirmAssignmentBtn">Confirm Assignment</button>
+    </div>
+  </aside>
+<!-- ======================== END: IKKADIVARAKU ADD CHEYANDI ========================= -->
+
+
+  <!-- Drawer + Overlay -->
+  <div class="overlay" id="overlay"></div>
+  <aside class="drawer" id="issueDrawer">
+    <div class="drawer-header">
+      <h3>📌 Issue Details</h3>
+      <button class="close-btn">×</button>
+    </div>
+    <div class="drawer-content">
+      <div class="drawer-details">
+        <span>ID:</span> <p id="d_id"></p>
+        <span>Category:</span> <p id="d_category"></p>
+        <span>Location:</span> <p id="d_location"></p>
+        <span>Status:</span> <p id="d_status"></p>
+        <span>Reported By:</span> <p id="d_reported"></p>
+        <span>Assigned To:</span> <p id="d_assigned"></p>
+        <span>Description:</span> <p id="d_description"></p>
+      </div>
+      <h4>📷 Issue Photo</h4>
+      <img src="" alt="Issue Photo" class="issue-img" id="d_photo" style="display:none;">
+    </div>
+  </aside>
+
+    <!-- 1. FIREBASE LIBRARIES -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+    
+    <!-- 2. MEE FIREBASE CONFIG -->
+    <script>
+      // Mee nijamaina firebaseConfig ni ikkada paste cheyandi
+      const firebaseConfig = {
+  apiKey: "AIzaSyDt1tqUBGbDkVpCesMuESq8qnNJn8LgM-Y",
+  authDomain: "civic-issues-aa629.firebaseapp.com",
+  projectId: "civic-issues-aa629",
+  storageBucket: "civic-issues-aa629.firebasestorage.app",
+  messagingSenderId: "191849749598",
+  appId: "1:191849749598:web:c1b4a228ed5c06fcd9e8cf"
+};
+      // Firebase ni initialize cheyadam
+      if (!firebase.apps.length) {
+          firebase.initializeApp(firebaseConfig);
+      }
+    </script>
+
+    <!-- 3. MEE NIJAMAINA JS FILE (idi chivarana undali) -->
+    <script src="manage-issues.js"></script>
+
+</body>
+</html>

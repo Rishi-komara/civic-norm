@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Civic Report | My Issues</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="dashboard-header">
+    <h1>🌍 Civic Report</h1>
+    <nav>
+      <a href="citizen-dashboard.html">Dashboard</a>
+      <a href="my-issues.html" class="active">My Issues</a>
+      <a href="community.html">Community</a>
+    </nav>
+
+    <!-- Profile -->
+    <div class="profile-menu">
+      <img src="https://i.pravatar.cc/40" alt="Profile">
+      <span>John Doe ▾</span>
+      <div class="dropdown">
+        <p>john@example.com</p>
+        <button onclick="logout()">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main class="dashboard">
+    <section class="card table-card">
+      <h2>🗂️ My Reported Issues</h2>
+
+      <!-- Filters -->
+      <div class="filters">
+        <input type="text" id="searchInput" placeholder="🔍 Search issues...">
+        <select id="filterStatus">
+          <option value="">All Status</option>
+          <option value="pending">Pending</option>
+          <option value="progress">In Progress</option>
+          <option value="resolved">Resolved</option>
+        </select>
+        <select id="filterCategory">
+          <option value="">All Categories</option>
+          <option value="Road">Road</option>
+          <option value="Water">Water</option>
+          <option value="Sanitation">Sanitation</option>
+          <option value="Electricity">Electricity</option>
+          <option value="Safety">Safety</option>
+        </select>
+      </div>
+
+      <!-- Issues Table -->
+      <table class="issues-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Category</th>
+            <th>Description</th>
+            <th>Status</th>
+            <th>Date</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="myIssuesTable"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <!-- Drawer (Issue Details) -->
+  <aside id="detailsDrawer" class="drawer">
+    <div class="drawer-content">
+      <span class="close-btn" onclick="closeDrawer()">✖</span>
+      <h2>📋 Issue Details</h2>
+      <p><b>Category:</b> <span id="detailCategory"></span></p>
+      <p><b>Description:</b> <span id="detailDescription"></span></p>
+      <p><b>Status:</b> <span id="detailStatus"></span></p>
+      <p><b>Date:</b> <span id="detailDate"></span></p>
+      <img id="detailPhoto" src="" alt="Issue Photo" style="max-width:100%;border-radius:8px;margin:10px 0; display:none;">
+      <div id="detailMap" style="height:200px;border-radius:10px;background:#eee;">🗺️ Map placeholder</div>
+    </div>
+  </aside>
+
+  <!-- Footer -->
+  <footer>
+    🚀 Developed for SIH 2025 | Clean & Green Technology
+  </footer>
+
+    <!-- 1. FIREBASE LIBRARIES -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+    
+    <!-- 2. MEE FIREBASE CONFIG -->
+    <script>
+      // Mee nijamaina firebaseConfig ni ikkada paste cheyandi
+      const firebaseConfig = {
+  apiKey: "AIzaSyDt1tqUBGbDkVpCesMuESq8qnNJn8LgM-Y",
+  authDomain: "civic-issues-aa629.firebaseapp.com",
+  projectId: "civic-issues-aa629",
+  storageBucket: "civic-issues-aa629.firebasestorage.app",
+  messagingSenderId: "191849749598",
+  appId: "1:191849749598:web:c1b4a228ed5c06fcd9e8cf"
+};
+      // Firebase ni initialize cheyadam
+      if (!firebase.apps.length) {
+          firebase.initializeApp(firebaseConfig);
+      }
+    </script>
+
+    <!-- 3. MEE NIJAMAINA JS FILE (idi chivarana undali) -->
+    <script src="my-issues.js"></script>
+
+</body>
+</html>

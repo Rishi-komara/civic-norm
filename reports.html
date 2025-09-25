@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Civic Admin | Reports & Analytics</title>
+  <link rel="stylesheet" href="reports.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <h2>🏛️ Civic Admin</h2>
+    <nav>
+      <a href="admin-dashboard.html">📊 Dashboard</a>
+      <a href="manage-issues.html">📝 Manage Issues</a>
+      <a href="staff.html">👷 Staff</a>
+      <a href="reports.html" class="active">📑 Reports</a>
+      <a href="notifications.html">🔔 Notifications</a>
+      <a href="index.html">🚪 Logout</a>
+    </nav>
+  </aside>
+
+  <!-- Main -->
+  <main class="main-content">
+    <!-- Header -->
+    <header class="header">
+      <h1>📑 Reports & Analytics</h1>
+      <div class="actions">
+        <button class="btn primary" onclick="exportPDF()">📄 Export PDF</button>
+        <button class="btn success" onclick="exportExcel()">📊 Export Excel</button>
+      </div>
+    </header>
+
+    <!-- KPIs -->
+    <section class="kpis">
+      <div class="kpi-card">📝 Total Issues <span id="kpiTotal">0</span></div>
+      <div class="kpi-card">✅ Resolved <span id="kpiResolved">0</span></div>
+      <div class="kpi-card">⏳ Avg Resolution Time <span id="kpiAvgTime">0 hrs</span></div>
+      <div class="kpi-card">😊 Citizen Satisfaction <span id="kpiSatisfaction">0%</span></div>
+    </section>
+
+    <!-- Filters -->
+    <section class="filters">
+      <label>From: <input type="date" id="fromDate"></label>
+      <label>To: <input type="date" id="toDate"></label>
+      <select id="filterCategory">
+        <option value="">All Categories</option>
+        <option>Road</option>
+        <option>Water</option>
+        <option>Sanitation</option>
+        <option>Electricity</option>
+        <option>Safety</option>
+      </select>
+      <button class="btn secondary" onclick="applyFilters()">Apply</button>
+    </section>
+
+    <!-- Charts -->
+    <section class="charts">
+      <div class="chart-card">
+        <h3>📊 Issues by Category</h3>
+        <canvas id="categoryChart"></canvas>
+      </div>
+      <div class="chart-card">
+        <h3>📈 Issues Over Time</h3>
+        <canvas id="timeChart"></canvas>
+      </div>
+      <div class="chart-card">
+        <h3>📊 Issues by Status</h3>
+        <canvas id="statusChart"></canvas>
+      </div>
+    </section>
+
+    <!-- Heatmap (placeholder) -->
+    <section class="card heatmap">
+      <h3>📍 Complaint Heatmap</h3>
+      <div class="heatmap-box">[Heatmap Placeholder – integrate Google Maps Heatmap layer]</div>
+    </section>
+  </main>
+
+  <script src="reports.js"></script>
+</body>
+</html>

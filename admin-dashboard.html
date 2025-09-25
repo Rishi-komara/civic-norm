@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Civic Report | Admin Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://maps.googleapis.com/maps/api/js?key=YOUR_REAL_API_KEY&libraries=places"></script>
+    <style>
+        /* Reset */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Poppins', sans-serif; display: flex; background: #f4f6f9; }
+
+        /* --- MODIFIED CSS FOR SIDEBAR LINKS --- */
+        .sidebar { width: 240px; background: #2b3a67; color: white; display: flex; flex-direction: column; padding-top: 20px; height: 100vh; position: fixed; left: 0; top: 0; }
+        .sidebar .logo { text-align: center; font-size: 20px; font-weight: bold; margin-bottom: 30px; }
+        .sidebar .menu { list-style: none; }
+
+        /* This makes the link take up the full button space */
+        .sidebar .menu a {
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .sidebar .menu li { padding: 14px 20px; cursor: pointer; transition: 0.2s; }
+        
+        /* This applies the hover/active effect to the li inside the link */
+        .sidebar .menu a:hover li, 
+        .sidebar .menu a.active li { 
+            background: #4455aa; 
+            border-left: 4px solid #00f2fe; 
+        }
+        
+        /* Main & Header (No Changes) */
+        .main-content { flex: 1; margin-left: 240px; display: flex; flex-direction: column; }
+        .admin-header { background: #fff; padding: 15px 20px; border-bottom: 1px solid #ddd; display: flex; justify-content: space-between; align-items: center; }
+        .admin-header h1 { font-size: 22px; color: #2b3a67; }
+        .profile { display: flex; align-items: center; gap: 10px; }
+        .profile img { border-radius: 50%; }
+
+        /* Sections (No Changes) */
+        .content-section { display: none; padding: 20px; }
+        .content-section.active { display: block; }
+        .section-card { background: white; padding: 20px; border-radius: 10px; margin-bottom: 20px; box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+
+        /* KPI Card Styles (No Changes) */
+        .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+        .kpi-box { background: #fff; border-radius: 10px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.09); cursor: pointer; transition: transform 0.3s ease, box-shadow 0.3s ease; overflow: hidden; }
+        .kpi-box:hover { transform: translateY(-5px); box-shadow: 0 6px 16px rgba(0,0,0,0.12); }
+        .kpi-main { display: flex; align-items: center; gap: 15px; }
+        .kpi-main .icon { font-size: 2rem; }
+        .kpi-main h3 { font-size: 2.5rem; color: #2b3a67; }
+        .kpi-main p { color: #555; }
+        .kpi-details { max-height: 0; opacity: 0; overflow: hidden; transition: max-height 0.5s ease-in-out, opacity 0.5s ease-in-out, margin-top 0.5s ease-in-out; border-top: 1px solid #eee; margin-top: 0; }
+        .kpi-box.active .kpi-details { max-height: 200px; opacity: 1; margin-top: 15px; padding-top: 15px; }
+        .kpi-details ul { list-style: none; padding-left: 5px; }
+        .kpi-details li { padding: 4px 0; color: #667; font-size: 14px; display: flex; justify-content: space-between; }
+        .kpi-details .category { font-weight: 500; }
+
+        /* Charts, Map, Table, etc. (No Changes) */
+        .chart-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .chart-box { background: #fff; padding: 15px; border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        table th, table td { padding: 12px; border-bottom: 1px solid #eee; text-align: center; }
+        .badge { padding: 4px 10px; border-radius: 12px; font-size: 12px; color: white; }
+        .badge.pending { background: #f39c12; } .badge.progress { background: #3498db; } .badge.resolved { background: #2ecc71; }
+        .btn { background: #2b3a67; color: #fff; border: none; padding: 8px 12px; border-radius: 6px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="logo">🏛️ Civic Admin</div>
+        <ul class="menu">
+            <!-- The Dashboard button remains a JS-based button for showing the section -->
+            <a href="admin-dashboard.html" class="active"><li>📊 Dashboard</li></a>
+            
+            <!-- THIS IS THE MODIFIED LINE -->
+            <!-- It's now a direct link to the other page, preserving the style -->
+            <a href="manage-issues.html"><li>📝 Manage Issues</li></a>
+            
+            <!-- Other buttons remain as they were -->
+            <a href="staff.html"><li>👷 Staff</li></a>	
+            <a href="reports.html"><li>📑 Reports</li></a>
+            <a href="#"><li>🔔 Notifications</li></a>
+            <a href="index.html"><li>🚪 Logout</li></a>
+        </ul>
+    </aside>
+
+    <main class="main-content">
+        <header class="admin-header">
+            <h1>Admin Dashboard</h1>
+            <div class="profile">
+                <img src="https://i.pravatar.cc/40" alt="Admin Avatar">
+                <span>Municipal Head</span>
+            </div>
+        </header>
+
+        <!-- Only the Dashboard section is needed now on this page -->
+        <section id="dashboard" class="content-section active">
+            <div class="section-card">
+                <h2>📊 Overview</h2>
+                <div class="kpi-grid">
+                    <div class="kpi-box" id="total-card">
+                        <div class="kpi-main">
+                            <span class="icon">📝</span>
+                            <div><p>Total Issues</p><h3 id="totalIssues">0</h3></div>
+                        </div>
+                        <div class="kpi-details"><ul id="total-details"></ul></div>
+                    </div>
+                    <div class="kpi-box" id="pending-card">
+                        <div class="kpi-main">
+                            <span class="icon">⏳</span>
+                            <div><p>Pending</p><h3 id="pendingIssues">0</h3></div>
+                        </div>
+                        <div class="kpi-details"><ul id="pending-details"></ul></div>
+                    </div>
+                    <div class="kpi-box" id="progress-card">
+                        <div class="kpi-main">
+                            <span class="icon">🔄</span>
+                            <div><p>In Progress</p><h3 id="inProgressIssues">0</h3></div>
+                        </div>
+                        <div class="kpi-details"><ul id="progress-details"></ul></div>
+                    </div>
+                    <div class="kpi-box" id="resolved-card">
+                        <div class="kpi-main">
+                            <span class="icon">✅</span>
+                            <div><p>Resolved</p><h3 id="resolvedIssues">0</h3></div>
+                        </div>
+                        <div class="kpi-details"><ul id="resolved-details"></ul></div>
+                    </div>
+                </div>
+            </div>
+            <div class="section-card chart-grid">
+                <div class="chart-box"><h3>Issues by Category</h3><canvas id="categoryChart"></canvas></div>
+                <div class="chart-box"><h3>Issues by Status</h3><canvas id="statusChart"></canvas></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ... (mee main content antha aypoyaka) ... -->
+    <!-- ... (mee main content antha aypoyaka) ... -->
+    </main>
+
+<!-- ======================= START: EE KODU NI PASTE CHEYANDI ======================= -->
+
+    <!-- 1. FIREBASE LIBRARIES -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+    
+    <!-- 2. MEE NIJAMAINA JS LOGIC -->
+    <script>
+        // Mee nijamaina firebaseConfig ni ikkada paste cheyandi
+        const firebaseConfig = {
+  apiKey: "AIzaSyDt1tqUBGbDkVpCesMuESq8qnNJn8LgM-Y",
+  authDomain: "civic-issues-aa629.firebaseapp.com",
+  projectId: "civic-issues-aa629",
+  storageBucket: "civic-issues-aa629.firebasestorage.app",
+  messagingSenderId: "191849749598",
+  appId: "1:191849749598:web:c1b4a228ed5c06fcd9e8cf"
+};
+
+        // Firebase ni initialize cheyadam
+        if (!firebase.apps.length) {
+            firebase.initializeApp(firebaseConfig);
+        }
+
+        const auth = firebase.auth();
+        const db = firebase.firestore();
+
+        // Admin login ayyaro ledo check cheyadam
+        auth.onAuthStateChanged(user => {
+            if (user) {
+                // Admin login ayi unte, dashboard ni load cheddam
+                document.querySelector('.profile span').innerText = user.email.split('@')[0];
+                loadDashboardData();
+            } else {
+                // Login avvakapothe, login page ki pampincheddam
+                console.log("Admin not logged in.");
+                window.location.href = "adminlogin.html";
+            }
+        });
+
+        // KOTTHA FUNCTION: Firestore nunchi data theeskostundi
+        function loadDashboardData() {
+            // onSnapshot anedi real-time listener. Issues perigina, thaggina, ikkada update avuthundi.
+            db.collection('issues').onSnapshot(snapshot => {
+                const allIssues = [];
+                snapshot.forEach(doc => {
+                    allIssues.push(doc.data());
+                });
+
+                // Nijamaina data tho KPIs ni mariyu Charts ni update cheddam
+                updateKPIs(allIssues);
+                loadCharts(allIssues);
+            });
+        }
+
+        // --- EE KINDA UNNA MEE PAATHA FUNCTIONS NI MANAM KOTTHA DATA THO VADUKUNTUNNAM ---
+
+        let categoryChart, statusChart;
+
+        function updateKPIs(issues) {
+            const pendingIssues = issues.filter(issue => issue.status === 'Pending');
+            const inProgressIssues = issues.filter(issue => issue.status === 'In Progress');
+            const resolvedIssues = issues.filter(issue => issue.status === 'Resolved');
+
+            document.getElementById('totalIssues').textContent = issues.length;
+            document.getElementById('pendingIssues').textContent = pendingIssues.length;
+            document.getElementById('inProgressIssues').textContent = inProgressIssues.length;
+            document.getElementById('resolvedIssues').textContent = resolvedIssues.length;
+
+            // Details ni kuda update cheddam (optional)
+            const populateDetails = (elementId, issueList) => {
+                const list = document.getElementById(elementId);
+                list.innerHTML = issueList.slice(0, 4)
+                    .map(issue => `<li><span>${issue.description.substring(0, 15)}...</span> <span class="category">${issue.category}</span></li>`)
+                    .join('');
+            };
+            populateDetails('total-details', issues);
+            populateDetails('pending-details', pendingIssues);
+            populateDetails('progress-details', inProgressIssues);
+            populateDetails('resolved-details', resolvedIssues);
+        }
+
+        function loadCharts(issues) {
+            const pendingCount = issues.filter(i => i.status === 'Pending').length;
+            const progressCount = issues.filter(i => i.status === 'In Progress').length;
+            const resolvedCount = issues.filter(i => i.status === 'Resolved').length;
+
+            const roadCount = issues.filter(i => i.category === 'Road').length;
+            const waterCount = issues.filter(i => i.category === 'Water').length;
+            const sanitationCount = issues.filter(i => i.category === 'Sanitation').length;
+            const electricityCount = issues.filter(i => i.category === 'Electricity').length;
+            const safetyCount = issues.filter(i => i.category === 'Safety').length;
+
+            if (categoryChart) categoryChart.destroy();
+            categoryChart = new Chart(document.getElementById("categoryChart"), {
+                type: 'pie',
+                data: {
+                    labels: ["Road", "Water", "Sanitation", "Electricity", "Safety"],
+                    datasets: [{
+                        data: [roadCount, waterCount, sanitationCount, electricityCount, safetyCount],
+                        backgroundColor: ["#f39c12", "#3498db", "#2ecc71", "#9b59b6", "#e74c3c"]
+                    }]
+                }
+            });
+
+            if (statusChart) statusChart.destroy();
+            statusChart = new Chart(document.getElementById("statusChart"), {
+                type: 'bar',
+                data: {
+                    labels: ["Pending", "In Progress", "Resolved"],
+                    datasets: [{
+                        label: 'Issues',
+                        data: [pendingCount, progressCount, resolvedCount],
+                        backgroundColor: ["#f39c12", "#3498db", "#2ecc71"]
+                    }]
+                }
+            });
+        }
+        
+        // KPI card click functionality (idi alane untundi)
+        document.querySelectorAll('.kpi-box').forEach(card => {
+            card.addEventListener('click', () => {
+                const currentlyActive = document.querySelector('.kpi-box.active');
+                if (currentlyActive && currentlyActive !== card) {
+                    currentlyActive.classList.remove('active');
+                }
+                card.classList.toggle('active');
+            });
+        });
+
+    </script>
+<!-- ======================== END: IKKADIVARAKU PASTE CHEYANDI ========================= -->
+
+</body>
+</html>

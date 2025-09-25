@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Civic Report | Login Portal</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(to right, #fdfbfb, #ebedee);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    header {
+      text-align: center;
+      padding: 20px;
+      background: #fff;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+    header h1 {
+      margin: 0;
+      font-size: 28px;
+      color: #2b3a67;
+    }
+    main {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 40px;
+    }
+    .card {
+      background: #fff;
+      padding: 30px;
+      border-radius: 15px;
+      width: 100%;
+      max-width: 450px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    h2 {
+      margin-bottom: 20px;
+      color: #2b3a67;
+    }
+    .btn {
+      width: 100%;
+      padding: 14px;
+      margin: 12px 0;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .btn:hover { transform: scale(1.05); }
+    .btn.citizen {
+      background: linear-gradient(to right, #4facfe, #00f2fe);
+      color: white;
+      border: none;
+    }
+    .btn.admin {
+      background: linear-gradient(to right, #43e97b, #38f9d7);
+      color: white;
+      border: none;
+    }
+    .btn.staff {
+      background: linear-gradient(to right, #ff9a9e, #fad0c4);
+      color: white;
+      border: none;
+    }
+    footer {
+      text-align: center;
+      padding: 12px;
+      font-size: 14px;
+      color: #666;
+      background: #fafafa;
+      border-top: 1px solid #eee;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <h1>🌍 Civic Report</h1>
+    <p>Select your role to continue</p>
+  </header>
+
+  <!-- Main -->
+  <main>
+    <div class="card">
+      <h2>🔑 Login Portal</h2>
+      <button class="btn citizen" onclick="window.location.href='citizenlogin.html'">👤 Citizen Login (Aadhaar Secure)</button>
+      <button class="btn admin" onclick="window.location.href='adminlogin.html'">🏛️ Admin Login</button>
+      <button class="btn staff" onclick="window.location.href='staff-login.html'">👷 Staff Login</button>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+     Developed for SIH 2025 | Unified Civic Login Portal
+  </footer>
+</body>
+</html>

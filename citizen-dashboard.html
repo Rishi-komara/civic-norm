@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Civic Report | Citizen Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore.js"></script>
+  <script src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY&libraries=places"></script>
+</head>
+<body>
+  <!-- Header -->
+  <header class="dashboard-header">
+    <h1>🌍 Civic Report</h1>
+    <nav>
+      <a href="citizen-dashboard.html" class="active">Dashboard</a>
+      <a href="my-issues.html">My Issues</a>
+      <a href="community.html">Community</a>
+    </nav>
+
+    <!-- Profile in header -->
+    <div class="profile-menu">
+      <img src="https://i.pravatar.cc/40" alt="Profile" id="userAvatar">
+      <span id="userName">John Doe</span>
+      <div class="dropdown">
+        <p id="userEmail">john@example.com</p>
+        <button onclick="logout()">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main class="dashboard">
+    <!-- Left Panel -->
+    <section class="left-panel">
+      <!-- Report -->
+      <div class="card">
+        <h2>📌 Report New Issue</h2>
+        <select id="category">
+          <option value="">Select category</option>
+          <option>Road</option>
+          <option>Water</option>
+          <option>Sanitation</option>
+          <option>Electricity</option>
+          <option>Safety</option>
+        </select>
+        <textarea id="description" placeholder="Describe the issue"></textarea>
+        <input type="file" id="photo">
+        <button class="btn outline" onclick="getLocation()">📍 Use My Location</button>
+        <p id="locationText">No location selected</p>
+        <button class="btn primary" onclick="submitIssue()">✅ Submit Issue</button>
+      </div>
+
+      <!-- Notifications -->
+      <div class="card">
+        <h2>🔔 Notifications</h2>
+        <ul id="notifications"></ul>
+      </div>
+    </section>
+
+    <!-- Right Panel -->
+    <section class="right-panel">
+      <div id="map"></div>
+      <div class="card">
+        <h2>🗂️ Recent Issues in My Area</h2>
+        <ul id="communityIssues"></ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    🚀 Developed for SIH 2025 | Clean & Green Technology
+  </footer>
+      <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+    
+    <!-- 2. MEE GOOGLE MAPS SCRIPT (idi alane unchandi) -->
+    <script src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY&libraries=places"></script>
+
+    <!-- 3. MEE NIJAMAINA JS FILE (idi chivarana undali) -->
+    <script src="citizen.js"></script>
+</body>
+</html>

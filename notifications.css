@@ -1,0 +1,163 @@
+/* --- MODIFIED: Base & Layout --- */
+* { 
+    box-sizing: border-box; 
+    margin: 0; 
+    padding: 0; 
+}
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    background: #f4f6fb; /* Matched to Manage Issues page */
+}
+
+
+/* --- MODIFIED: Sidebar --- */
+.sidebar {
+    width: 240px; /* Standardized width */
+    background: #2b3a67; /* Solid, professional color */
+    color: white;
+    min-height: 100vh;
+    padding: 20px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+}
+.sidebar nav a {
+    display: block;
+    padding: 12px 15px;
+    margin: 8px 0;
+    color: #e0e0e0;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 500;
+    transition: background-color 0.2s;
+}
+.sidebar nav a:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+.sidebar nav a.active {
+    background: rgba(255, 255, 255, 0.2);
+    color: #fff;
+    font-weight: 600;
+    border-left: 3px solid #00f2fe; /* Distinct active indicator */
+}
+
+
+/* --- MODIFIED: Main Content & Header --- */
+.main-content {
+    flex: 1;
+    margin-left: 240px; /* Added to prevent overlap */
+    padding: 25px;
+}
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #fff;
+    padding: 15px 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    margin-bottom: 25px;
+}
+.header h1 {
+    font-size: 1.5rem;
+    color: #2b3a67;
+}
+
+
+/* --- MODIFIED: Button System --- */
+.actions button {
+    margin-left: 10px;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+    font-family: 'Poppins', sans-serif;
+    background: #2b3a67;
+    color: #fff;
+}
+.actions button:hover {
+    background: #4455aa;
+}
+
+
+/* --- MODIFIED: Filters --- */
+.filters {
+    margin-bottom: 25px;
+}
+.filters select {
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    font-size: 14px;
+}
+
+
+/* --- MODIFIED: Notifications List --- */
+/* The main container is now a card */
+.notifications-card {
+    background: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+}
+.notifications {
+    list-style: none;
+    padding: 0;
+}
+/* Individual notifications are list items, not cards */
+.notification {
+    padding: 15px;
+    border-bottom: 1px solid #f0f0f0; /* Use border instead of shadow */
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+.notification:last-child {
+    border-bottom: none; /* Remove border on the last item */
+}
+.notification.unread {
+    background: #eef2ff;
+    border-left: 3px solid #4f46e5; /* Unread indicator */
+    padding-left: 12px;
+}
+.notification:hover {
+    background: #f8f9fa;
+}
+.notification .title {
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: #333;
+}
+.notification .time {
+    font-size: 12px;
+    color: #666;
+}
+
+
+/* --- MODIFIED: Drawer --- */
+.drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 380px; /* Slightly wider */
+    height: 100%;
+    background: #fff;
+    box-shadow: -4px 0 15px rgba(0,0,0,0.1);
+    z-index: 100;
+    transform: translateX(100%); /* Use transform for smoother animation */
+    transition: transform 0.3s ease-in-out;
+    padding: 20px;
+}
+.drawer.open {
+    transform: translateX(0);
+}
+.drawer .close {
+    font-size: 24px;
+    float: right;
+    cursor: pointer;
+    color: #888;
+}

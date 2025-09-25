@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Civic Report | Community</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="dashboard-header">
+    <h1>🌍 Civic Report</h1>
+    <nav>
+      <a href="citizen-dashboard.html">Dashboard</a>
+      <a href="my-issues.html">My Issues</a>
+      <a href="community.html" class="active">Community</a>
+    </nav>
+
+    <!-- Profile -->
+    <div class="profile-menu">
+      <img src="https://i.pravatar.cc/40" alt="Profile">
+      <span>John Doe ▾</span>
+      <div class="dropdown">
+        <p>john@example.com</p>
+        <button onclick="logout()">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main class="dashboard">
+    <section class="card">
+      <h2>🗂️ Community Issues</h2>
+
+      <!-- Filters -->
+      <div class="filters">
+        <input type="text" id="searchInput" placeholder="🔍 Search issues...">
+        <select id="filterStatus">
+          <option value="">All Status</option>
+          <option value="pending">Pending</option>
+          <option value="progress">In Progress</option>
+          <option value="resolved">Resolved</option>
+        </select>
+        <select id="filterCategory">
+          <option value="">All Categories</option>
+          <option value="Road">Road</option>
+          <option value="Water">Water</option>
+          <option value="Sanitation">Sanitation</option>
+          <option value="Electricity">Electricity</option>
+          <option value="Safety">Safety</option>
+        </select>
+      </div>
+
+      <!-- Issues Feed -->
+      <div id="communityFeed" class="issues-feed"></div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    🚀 Developed for SIH 2025 | Clean & Green Technology
+  </footer>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+    
+    <!-- 2. MEE FIREBASE CONFIG -->
+    <script>
+      // Your web app's Firebase configuration
+const firebaseConfig = {
+  apiKey: "AIzaSyDt1tqUBGbDkVpCesMuESq8qnNJn8LgM-Y",
+  authDomain: "civic-issues-aa629.firebaseapp.com",
+  projectId: "civic-issues-aa629",
+  storageBucket: "civic-issues-aa629.firebasestorage.app",
+  messagingSenderId: "191849749598",
+  appId: "1:191849749598:web:c1b4a228ed5c06fcd9e8cf"
+};
+
+// Initialize Firebase
+
+      // Firebase ni initialize cheyadam
+      if (!firebase.apps.length) {
+          firebase.initializeApp(firebaseConfig);
+      }
+    </script>
+  <script src="community.js"></script>
+</body>
+</html>

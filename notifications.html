@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Civic Admin | Notifications</title>
+  <link rel="stylesheet" href="notifications.css">
+</head>
+<body>
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <h2>🏛️ Civic Admin</h2>
+    <nav>
+      <a href="admin-dashboard.html">📊 Dashboard</a>
+      <a href="manage-issues.html">📝 Manage Issues</a>
+      <a href="staff.html">👷 Staff</a>
+      <a href="reports.html">📑 Reports</a>
+      <a href="notifications.html" class="active">🔔 Notifications</a>
+      <a href="index.html">🚪 Logout</a>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <header class="header">
+      <h1>🔔 Notifications</h1>
+      <div class="actions">
+        <button onclick="markAllRead()">✔️ Mark All Read</button>
+        <button onclick="clearAll()">🗑️ Clear All</button>
+      </div>
+    </header>
+
+    <!-- Filters -->
+    <div class="filters">
+      <select id="filterType" onchange="filterNotifications()">
+        <option value="">All Types</option>
+        <option value="issue">📝 Issues</option>
+        <option value="resolved">✅ Resolved</option>
+        <option value="escalation">⚠️ Escalations</option>
+        <option value="staff">👷 Staff Updates</option>
+      </select>
+    </div>
+
+    <!-- Notifications List -->
+    <ul id="notificationList" class="notifications"></ul>
+  </main>
+
+  <!-- Drawer (Notification Details) -->
+  <div id="notifDrawer" class="drawer">
+    <div class="drawer-content">
+      <span class="close" onclick="closeDrawer()">&times;</span>
+      <h2>📌 Notification Details</h2>
+      <p id="notifDetails"></p>
+    </div>
+  </div>
+
+  <script src="notifications.js"></script>
+</body>
+</html>

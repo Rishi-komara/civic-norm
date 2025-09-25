@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Civic Admin | Manage Staff</title>
+  <!-- Ikkada manam Admin CSS ni vadukuntunnam for consistency -->
+  <link rel="stylesheet" href="manage-issues.css"> 
+</head>
+<body>
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <h2>🏛️ Civic Admin</h2>
+    <nav>
+      <a href="admin-dashboard.html">📊 Dashboard</a>
+      <a href="manage-issues.html">📝 Manage Issues</a>
+      <a href="staff.html" class="active">👷 Staff</a>
+      <a href="reports.html">📑 Reports</a>
+      <a href="notifications.html">🔔 Notifications</a>
+      <a href="index.html">🚪 Logout</a>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <header>
+      <h1>👷 Manage Staff</h1>
+      <div class="profile">
+        <img src="https://i.pravatar.cc/40" alt="Admin Avatar">
+        <span>Municipal Head</span>
+      </div>
+    </header>
+
+    <!-- Add New Staff Form -->
+    <section class="filters">
+        <input type="text" id="staffNameInput" placeholder="Enter Staff Name">
+        <select id="staffRoleInput">
+            <option value="">Select Role</option>
+            <option value="Road">Road</option>
+            <option value="Water">Water</option>
+            <option value="Sanitation">Sanitation</option>
+            <option value="Electricity">Electricity</option>
+            <option value="Safety">Safety</option>
+        </select>
+        <!-- onclick theesesanu, kottha ID ichanu -->
+        <button class="btn" id="addStaffBtn">+ Add Staff Member</button>
+    </section>
+
+    <!-- Staff List -->
+    <section class="table-section">
+      <h2>Staff Members List</h2>
+      <table id="staffTable">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Role / Department</th>
+            <th>Status</th>
+            <th>Issues Assigned</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="staffTableBody"></tbody>
+      </table>
+    </section>
+  </main>
+
+    <!-- 1. FIREBASE LIBRARIES (HTML lo config ledu, JS lo ne undi) -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+    
+    <!-- 2. MEE NIJAMAINA JS FILE -->
+    <script src="staff.js"></script>
+
+</body>
+</html>
+

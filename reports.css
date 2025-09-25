@@ -1,0 +1,174 @@
+/* --- MODIFIED: Base & Layout --- */
+* { 
+    box-sizing: border-box; 
+    margin: 0; 
+    padding: 0; 
+}
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #f4f6fb; /* Matched to Manage Issues page */
+    display: flex;
+}
+
+
+/* --- MODIFIED: Sidebar --- */
+.sidebar {
+    width: 240px; /* Standardized width */
+    background: #2b3a67; /* Solid, professional color */
+    color: white;
+    min-height: 100vh;
+    padding: 20px;
+    position: fixed; /* Added for correct layout */
+    top: 0;
+    left: 0;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+}
+.sidebar h2 {
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 30px;
+    text-align: center;
+}
+.sidebar nav a {
+    display: block;
+    padding: 12px 15px;
+    margin: 8px 0;
+    color: #e0e0e0;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 500;
+    transition: background-color 0.2s;
+}
+.sidebar nav a:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+.sidebar nav a.active {
+    background: rgba(255, 255, 255, 0.2);
+    color: #fff;
+    font-weight: 600;
+    border-left: 3px solid #00f2fe; /* Distinct active indicator */
+}
+
+
+/* --- MODIFIED: Main Content & Header --- */
+.main-content {
+    flex: 1;
+    margin-left: 240px; /* Added to prevent overlap with sidebar */
+    padding: 25px;
+}
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #fff;
+    padding: 15px 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    margin-bottom: 25px;
+}
+.header h1 {
+    font-size: 1.5rem;
+    color: #2b3a67;
+}
+.actions button { 
+    margin-left: 10px; 
+}
+
+
+/* --- MODIFIED: Unified Card & KPI Styling --- */
+.card {
+    background: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    margin-bottom: 25px;
+}
+.kpis {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); /* Responsive */
+    gap: 20px;
+}
+.kpi-card {
+    background: #fdfdfd;
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid #f0f0f0;
+    text-align: center;
+}
+.kpi-card p {
+    font-size: 14px;
+    color: #555;
+    margin: 0;
+}
+.kpi-card span { 
+    display: block; 
+    font-size: 2rem; 
+    font-weight: 700;
+    color: #2b3a67; 
+    margin-top: 8px;
+}
+
+
+/* --- MODIFIED: Filters --- */
+.filters {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+    align-items: center;
+}
+.filters input, .filters select {
+    padding: 10px 14px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 14px;
+    flex-grow: 1;
+}
+
+
+/* --- MODIFIED: Charts & Heatmap --- */
+.charts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Responsive */
+    gap: 25px;
+}
+/* .chart-card and .heatmap now use the unified .card style */
+.heatmap-box {
+    background: #e5e7eb;
+    min-height: 300px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #555;
+    font-size: 1.2rem;
+    font-weight: 500;
+}
+
+
+/* --- MODIFIED: Button System --- */
+.btn {
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+    font-family: 'Poppins', sans-serif;
+}
+.btn.primary { 
+    background: #2b3a67; 
+    color: #fff; 
+}
+.btn.primary:hover {
+    background: #4455aa;
+}
+.btn.secondary { 
+    background: #e5e7eb; 
+    color: #333;
+    border: 1px solid #ddd;
+}
+/* You can add a .success class if needed, but primary/secondary covers most cases */
+.btn.success { 
+    background: #10b981; 
+    color: #fff; 
+}

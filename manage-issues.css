@@ -1,0 +1,268 @@
+/* --- General & Reset --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    background-color: #f4f6f9;
+    color: #333;
+}
+
+/* --- Sidebar --- */
+.sidebar {
+    width: 250px;
+    height: 100vh;
+    background-color: #2b3a67;
+    color: white;
+    padding: 20px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+}
+.sidebar h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 22px;
+}
+.sidebar nav a {
+    display: block;
+    color: #e0e0e0;
+    text-decoration: none;
+    padding: 12px 15px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+    transition: background-color 0.2s;
+}
+.sidebar nav a:hover {
+    background-color: #4455aa;
+}
+.sidebar nav a.active {
+    background-color: #4455aa;
+    font-weight: 600;
+    border-left: 4px solid #00f2fe;
+}
+
+/* --- Main Content & Header --- */
+.main-content {
+    margin-left: 250px;
+    flex-grow: 1;
+    padding: 25px;
+}
+.main-content header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    background: white;
+    padding: 15px 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+}
+.main-content header h1 {
+    font-size: 24px;
+    color: #2b3a67;
+}
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.profile img {
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+}
+.profile span {
+    font-weight: 500;
+}
+
+/* --- Filters Section --- */
+.filters {
+    background-color: #fff;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+.filters input, .filters select {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 14px;
+    flex-grow: 1;
+}
+
+/* --- Button System --- */
+.btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    background-color: #2b3a67;
+    color: white;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+.btn:hover { background-color: #4455aa; }
+
+
+/* --- Table Section --- */
+.table-section {
+    background-color: #fff;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+.table-section table {
+    width: 100%;
+    border-collapse: collapse;
+}
+.table-section th, .table-section td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #f0f0f0;
+    vertical-align: middle;
+}
+.table-section th { font-weight: 600; color: #555; }
+.table-section tbody tr:hover { background-color: #f9fafc; }
+
+
+/* --- Badges --- */
+.badge {
+    padding: 5px 12px;
+    border-radius: 15px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+.badge.pending { background-color: #fffbeb; color: #b45309; }
+.badge.in-progress { background-color: #eff6ff; color: #1d4ed8; }
+.badge.resolved { background-color: #f0fdf4; color: #15803d; }
+
+
+/* ======================= START: KOTTHA BUTTON STYLES ======================= */
+/* --- Action Buttons (Table) --- */
+.action-buttons {
+    display: flex;
+    gap: 6px;
+}
+
+.action-btn {
+    padding: 7px 12px;
+    border: 1px solid #e2e8f0; /* Softer border */
+    border-radius: 6px;
+    background-color: #ffffff;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: all 0.2s ease; /* Smooth transition */
+}
+
+.action-btn:hover {
+    transform: translateY(-1px); /* Chinna lift effect */
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05); /* Softer shadow */
+}
+
+/* Prathi button ki a oka separate, pleasant style */
+.btn-view {
+    color: #475569; /* Slate grey text */
+}
+.btn-view:hover {
+    background-color: #f8fafc; /* Chala light grey hover */
+    border-color: #cbd5e1;
+}
+
+.btn-assign {
+    color: #2563eb; /* Blue text */
+}
+.btn-assign:hover {
+    background-color: #eff6ff; /* Light blue hover */
+    border-color: #93c5fd;
+}
+
+/* "Start Work" button kosam kottha style */
+.btn-start {
+    color: #d97706; /* Amber/Orange text */
+}
+.btn-start:hover {
+    background-color: #fffbeb; /* Light yellow hover */
+    border-color: #fcd34d;
+}
+
+.btn-resolve {
+    color: #16a34a; /* Green text */
+}
+.btn-resolve:hover {
+    background-color: #f0fdf4; /* Light green hover */
+    border-color: #86efac;
+}
+
+.action-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    background-color: #f1f5f9;
+    transform: none;
+    box-shadow: none;
+}
+/* ======================== END: KOTTHA BUTTON STYLES ========================= */
+
+
+/* --- Drawer & Overlay --- */
+.overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-color: rgba(0, 0, 0, 0.4);
+    z-index: 99;
+    opacity: 0; visibility: hidden;
+    transition: opacity 0.3s ease-in-out;
+}
+.overlay.active { opacity: 1; visibility: visible; }
+
+.drawer {
+    position: fixed;
+    top: 0; right: 0;
+    width: 400px; height: 100%;
+    background-color: #fff;
+    box-shadow: -4px 0 15px rgba(0,0,0,0.1);
+    z-index: 100;
+    transform: translateX(100%);
+    transition: transform 0.3s ease-in-out;
+    display: flex;
+    flex-direction: column;
+}
+.drawer.open { transform: translateX(0); }
+
+.drawer-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    border-bottom: 1px solid #eee;
+}
+.drawer-header h3 { color: #2b3a67; }
+.close-btn {
+    background: none; border: none; font-size: 24px; cursor: pointer; color: #888;
+}
+.drawer-content { padding: 20px; }
+.drawer-details {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+.drawer-details span { font-weight: 600; color: #555; }
+.drawer-details p { margin: 0; }
+.issue-img { width: 100%; border-radius: 8px; margin-top: 10px; }
+

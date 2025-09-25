@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Civic Report | Staff Dashboard</title>
+  <link rel="stylesheet" href="staff-dashboard.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://maps.googleapis.com/maps/api/js?key=YOUR_REAL_API_KEY&libraries=places"></script>
+</head>
+<body>
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="logo">👷 Staff Panel</div>
+    <ul class="menu">
+      <li class="active" data-section="dashboard">📊 Dashboard</li>
+      <li data-section="assigned">📝 Assigned Issues</li>
+      <li data-section="map">📍 Issue Map</li>
+      <li data-section="performance">📈 Performance</li>
+      <li data-section="notifications">🔔 Notifications</li>
+      <li id="logoutBtn">🚪 Logout</li>
+    </ul>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <!-- Header -->
+    <header class="staff-header">
+      <h1>Staff Dashboard</h1>
+      <div class="profile">
+        <img src="https://i.pravatar.cc/40?img=10" alt="Staff Avatar">
+        <span id="staffName">Ravi Kumar - Sanitation</span>
+      </div>
+    </header>
+
+    <!-- Dashboard Section -->
+    <section id="dashboard" class="content-section active">
+      <div class="section-card">
+        <h2>📊 Overview</h2>
+        <div class="kpi-grid">
+          <div class="kpi-box" id="kpi-assigned">📝 <p>Assigned</p><h3>0</h3></div>
+          <div class="kpi-box" id="kpi-progress">🔄 <p>In Progress</p><h3>0</h3></div>
+          <div class="kpi-box" id="kpi-resolved">✅ <p>Resolved</p><h3>0</h3></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Assigned Issues -->
+    <section id="assigned" class="content-section">
+      <div class="section-card">
+        <h2>📝 Assigned Issues</h2>
+        <table id="issuesTable">
+          <thead>
+            <tr><th>ID</th><th>Category</th><th>Status</th><th>Location</th><th>Actions</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Map Section -->
+    <section id="map" class="content-section">
+      <div class="section-card">
+        <h2>📍 Issues Map</h2>
+        <div id="mapContainer"></div>
+      </div>
+    </section>
+
+    <!-- Performance Section -->
+    <section id="performance" class="content-section">
+      <div class="section-card">
+        <h2>📈 My Performance</h2>
+        <canvas id="performanceChart"></canvas>
+      </div>
+    </section>
+
+    <!-- Notifications -->
+    <section id="notifications" class="content-section">
+      <div class="section-card">
+        <h2>🔔 Notifications</h2>
+        <ul class="notif-list" id="notifList"></ul>
+      </div>
+    </section>
+  </main>
+
+  <script src="staff-dashboard.js"></script>
+</body>
+</html>
